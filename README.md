@@ -53,7 +53,15 @@ Run the calculator from the project directory with Python 3. It uses only the Py
 python calculator.py
 ```
 
-Enter the first number, an operator (`+`, `-`, `*`, or `/`), and the second number when prompted. The program accepts integers and decimal numbers as floating-point values and performs one calculation per run. For example, enter `7`, `/`, and `2` to get `Result: 3.5`. Invalid input or division by zero prints an error and exits with status 1.
+Enter the first number, an operator, and the second number when prompted. The calculator accepts integers and decimals as floating-point values and performs one calculation per run. Choose `+`, `-`, `*`, or `/` for basic arithmetic, or use one of the following operators.
+
+| Operator | Operation | Example inputs | Result |
+| --- | --- | --- | --- |
+| `**` | Raise the first number to the power of the second. | `6.25`, `**`, `0.5` | `2.5` |
+| `%` | Return the remainder using Python's modulo rules. | `-7`, `%`, `3` | `2.0` |
+| `//` | Divide and round the quotient down toward negative infinity. | `-7`, `//`, `3` | `-3.0` |
+
+Invalid input, division or modulo by zero, zero raised to a negative power, and a power that overflows the floating-point range produce an error and exit with status 1.
 
 ### Run the Tests
 
