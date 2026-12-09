@@ -62,3 +62,9 @@ Run the unit tests from the project directory.
 ```sh
 python -m unittest -v
 ```
+
+### Continuous Integration
+
+GitHub Actions runs the **Python CI** workflow on pushes to `main` and when a pull request targeting `main` is opened, reopened, or receives new commits. The workflow runs `python -m unittest -v` on `ubuntu-latest` with Python 3.12.
+
+View test results in the pull request's **Checks** tab or the repository's **Actions** tab.
