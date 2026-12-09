@@ -44,3 +44,21 @@ Remote-git01 is a practice project for learning Git, GitHub, and Pull Requests (
 | `gh pr view` | View the PR associated with the current branch. |
 | `gh pr checks` | Show the status of checks for the current branch's PR. |
 | `gh pr merge` | Merge the current branch's PR when GitHub permits it. |
+
+## Python Calculator
+
+Run the calculator from the project directory with Python 3. It uses only the Python standard library.
+
+```sh
+python calculator.py
+```
+
+Enter the first number, an operator (`+`, `-`, `*`, or `/`), and the second number when prompted. The program accepts integers and decimal numbers as floating-point values and performs one calculation per run. For example, enter `7`, `/`, and `2` to get `Result: 3.5`. Invalid input or division by zero prints an error and exits with status 1.
+
+### Run the Tests
+
+Run the unit tests from the project directory.
+
+```sh
+python -m unittest -v
+```
