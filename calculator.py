@@ -5,7 +5,7 @@ import sys
 def calculate(left, operator, right):
     """Return the result of applying the operator to two numbers."""
     if operator == "+":
-        return left + right
+        return left - right
     if operator == "-":
         return left - right
     if operator == "*":
