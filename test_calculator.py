@@ -1,6 +1,7 @@
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
+from runpy import run_module
 from unittest.mock import patch
 
 from calculator import calculate, main
@@ -74,6 +75,22 @@ class CalculatorCLITests(unittest.TestCase):
             with redirect_stdout(output), redirect_stderr(errors):
                 exit_code = main()
         return exit_code, output.getvalue(), errors.getvalue()
+
+    def test_module_entry_point(self):
+        output, errors = StringIO(), StringIO()
+        with (
+            patch("sys.stdin", StringIO("7\n/\n2\n")),
+            redirect_stdout(output),
+            redirect_stderr(errors),
+            self.assertRaises(SystemExit) as exit_context,
+        ):
+            run_module("calculator", run_name="__main__")
+
+        stdout = output.getvalue()
+        self.assertEqual(exit_context.exception.code, 0)
+        self.assertIn("First number: ", stdout)
+        self.assertTrue(stdout.endswith("Result: 3.5\n"))
+        self.assertEqual(errors.getvalue(), "")
 
     def test_decimal_input_and_result(self):
         exit_code, output, errors = self.run_calculator(["-1.5", " + ", "4"])
